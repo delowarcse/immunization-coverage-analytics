@@ -1,0 +1,515 @@
+Table: Descriptive Statistics
+,N,Mean,Minimum,Maximum,Sum
+Design weight (inverse selection probability),2219,2.26,1.3636,4.7143,5009.47
+Final weight (raked to registry totals),2219,3.51,1.898873,9.684539,7799.00
+Valid N (listwise),2219,,,,
+Missing N (listwise),0,,,,
+
+Table: Health zone
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,South,315,14.2%,14.2%,14.2%
+,Calgary,563,25.4%,25.4%,39.6%
+,Central,403,18.2%,18.2%,57.7%
+,Edmonton,529,23.8%,23.8%,81.6%
+,North,409,18.4%,18.4%,100.0%
+Total,,2219,100.0%,,
+
+Table: Rural local area
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Urban,1362,61.4%,61.4%,61.4%
+,Rural,857,38.6%,38.6%,100.0%
+Total,,2219,100.0%,,
+
+Table: Parent report: child is up to date with routine vaccines
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Yes,1871,84.3%,88.5%,88.5%
+,No,244,11.0%,11.5%,100.0%
+Missing,Don't know,104,4.7%,,
+Total,,2219,100.0%,,
+
+Table: Registry: up to date at 24 months (linked)
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Not up to date,445,20.1%,20.1%,20.1%
+,Up to date,1774,79.9%,79.9%,100.0%
+Total,,2219,100.0%,,
+
+Table: Variables
+Name,Position,Label,Measurement Level,Role,Width,Alignment,Print Format,Write Format,Missing Values
+resp_id,1,Respondent ID,Nominal,Input,6,Left,A6,A6,
+child_id,2,"Registry child ID (linkage key, restricted)",Scale,Input,8,Right,F8.0,F8.0,
+zone_code,3,Health zone of residence,Nominal,Input,3,Left,A3,A3,
+area_code,4,Local area of residence,Nominal,Input,6,Left,A6,A6,
+psu,5,Primary sampling unit (neighbourhood),Nominal,Input,10,Left,A10,A10,
+rural,6,Rural local area,Nominal,Input,8,Right,F1.0,F1.0,
+deprivation_q,7,Area deprivation quintile,Ordinal,Input,8,Right,F1.0,F1.0,
+child_sex,8,Sex of child (registry),Nominal,Input,8,Right,F1.0,F1.0,
+parent_age_grp,9,Age group of responding parent,Ordinal,Input,8,Right,F1.0,F1.0,
+parent_edu,10,Highest education of responding parent,Ordinal,Input,8,Right,F1.0,F1.0,9
+income_q,11,Household income quintile,Ordinal,Input,8,Right,F1.0,F1.0,8
+newcomer,12,Parent arrived in Canada in the last 10 years,Nominal,Input,8,Right,F1.0,F1.0,
+c1,13,Childhood vaccines are safe,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+c2,14,Vaccines work well to prevent serious diseases,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+c3,15,I worry about serious side effects from vaccines,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+c4,16,Children get more vaccines than are good for them,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+c5,17,I trust what public health tells me about vaccines,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+c6,18,I have put off a vaccine for my child for reasons other than illness,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+a1,19,It is hard to get an appointment that fits my schedule,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+a2,20,"Getting to the clinic is difficult (distance, transport)",Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+a3,21,I am not sure when my child's next vaccine is due,Ordinal,Input,8,Right,F1.0,F1.0,7 THRU 9
+report_utd,22,Parent report: child is up to date with routine vaccines,Nominal,Input,8,Right,F1.0,F1.0,7 THRU 9
+utd_24m,23,Registry: up to date at 24 months (linked),Nominal,Input,8,Right,F1.0,F1.0,
+base_wt,24,Design weight (inverse selection probability),Scale,Input,8,Right,F13.4,F13.4,
+wt_final,25,Final weight (raked to registry totals),Scale,Input,8,Right,F15.6,F15.6,
+zone,26,Health zone,Nominal,Input,8,Right,F1.0,F1.0,
+
+Table: Value Labels
+Variable Value,,Label
+Rural local area,0,Urban
+,1,Rural
+Area deprivation quintile,1,Q1 least deprived
+,2,Q2
+,3,Q3
+,4,Q4
+,5,Q5 most deprived
+Sex of child (registry),1,Male
+,2,Female
+Age group of responding parent,1,Under 25
+,2,25-34
+,3,35-44
+,4,45 and over
+Highest education of responding parent,1,High school or less
+,2,Some post-secondary
+,3,Diploma or certificate
+,4,University degree
+,9[a],Not stated
+Household income quintile,1,Q1 lowest
+,2,Q2
+,3,Q3
+,4,Q4
+,5,Q5 highest
+,8[a],Refused
+Parent arrived in Canada in the last 10 years,1,Yes
+,2,No
+Childhood vaccines are safe,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+Vaccines work well to prevent serious diseases,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+I worry about serious side effects from vaccines,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+Children get more vaccines than are good for them,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+I trust what public health tells me about vaccines,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+I have put off a vaccine for my child for reasons other than illness,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+It is hard to get an appointment that fits my schedule,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+"Getting to the clinic is difficult (distance, transport)",1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+I am not sure when my child's next vaccine is due,1,Strongly disagree
+,2,Disagree
+,3,Neither agree nor disagree
+,4,Agree
+,5,Strongly agree
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+Parent report: child is up to date with routine vaccines,1,Yes
+,2,No
+,7[a],Don't know
+,8[a],Refused
+,9[a],Not stated
+Registry: up to date at 24 months (linked),0,Not up to date
+,1,Up to date
+Health zone,1,South
+,2,Calgary
+,3,Central
+,4,Edmonton
+,5,North
+Footnote: a. User-missing value
+
+Scale: Vaccine confidence
+
+Table: Case Processing Summary
+Cases,N,Percent
+Valid,1825,82.2%
+Excluded,394,17.8%
+Total,2219,100.0%
+
+Table: Reliability Statistics
+Cronbach's Alpha,N of Items
+.89,6
+
+Table: Item-Total Statistics
+,Scale Mean if Item Deleted,Scale Variance if Item Deleted,Corrected Item-Total Correlation,Cronbach's Alpha if Item Deleted
+Vaccines are safe (reversed),11.55,20.33,.73,.86
+Vaccines work well (reversed),11.59,20.37,.71,.86
+I worry about serious side effects from vaccines,11.54,20.22,.72,.86
+Children get more vaccines than are good for them,11.58,20.25,.73,.86
+Trust public health (reversed),11.55,20.24,.73,.86
+I have put off a vaccine for my child for reasons other than illness,11.37,21.43,.59,.88
+
+Scale: Access barriers
+
+Table: Case Processing Summary
+Cases,N,Percent
+Valid,1996,90.0%
+Excluded,223,10.0%
+Total,2219,100.0%
+
+Table: Reliability Statistics
+Cronbach's Alpha,N of Items
+.85,3
+
+Table: Item-Total Statistics
+,Scale Mean if Item Deleted,Scale Variance if Item Deleted,Corrected Item-Total Correlation,Cronbach's Alpha if Item Deleted
+It is hard to get an appointment that fits my schedule,5.78,5.06,.72,.79
+"Getting to the clinic is difficult (distance, transport)",5.79,5.20,.71,.80
+I am not sure when my child's next vaccine is due,5.76,5.13,.72,.79
+
+Table: KMO and Bartlett's Test
+Kaiser-Meyer-Olkin Measure of Sampling Adequacy,,.87
+Bartlett's Test of Sphericity,Approx. Chi-Square,7379.52
+,df,36
+,Sig.,.000
+
+Table: Communalities
+,Initial,Extraction
+Vaccines are safe (reversed),.53,.60
+Vaccines work well (reversed),.51,.58
+I worry about serious side effects from vaccines,.53,.60
+Children get more vaccines than are good for them,.55,.63
+Trust public health (reversed),.53,.61
+I have put off a vaccine for my child for reasons other than illness,.49,.55
+It is hard to get an appointment that fits my schedule,.54,.66
+"Getting to the clinic is difficult (distance, transport)",.54,.66
+I am not sure when my child's next vaccine is due,.54,.67
+
+Table: Total Variance Explained
+,Initial Eigenvalues,,,Extraction Sums of Squared Loadings,,,Rotation Sums of Squared Loadings,,
+,Total,% of Variance,Cumulative %,Total,% of Variance,Cumulative %,Total,% of Variance,Cumulative %
+1,3.95,43.9%,43.9%,3.55,39.5%,39.5%,3.39,37.7%,37.7%
+2,2.35,26.2%,70.1%,2.01,22.3%,61.8%,2.17,24.1%,61.8%
+3,.44,4.9%,75.0%,,,,,,
+4,.42,4.7%,79.7%,,,,,,
+5,.41,4.5%,84.2%,,,,,,
+6,.39,4.3%,88.5%,,,,,,
+7,.37,4.1%,92.6%,,,,,,
+8,.34,3.7%,96.4%,,,,,,
+9,.33,3.6%,100.0%,,,,,,
+
+Table: Factor Matrix
+,Factor,
+,1,2
+Vaccines are safe (reversed),.74,.22
+Vaccines work well (reversed),.73,.21
+I worry about serious side effects from vaccines,.74,.23
+Children get more vaccines than are good for them,.75,.24
+Trust public health (reversed),.75,.21
+I have put off a vaccine for my child for reasons other than illness,.71,-.20
+It is hard to get an appointment that fits my schedule,.30,-.76
+"Getting to the clinic is difficult (distance, transport)",.30,-.75
+I am not sure when my child's next vaccine is due,.30,-.76
+
+Table: Rotated Factor Matrix
+,Factor,
+,1,2
+Vaccines are safe (reversed),.78,.03
+Vaccines work well (reversed),.76,.04
+I worry about serious side effects from vaccines,.77,.03
+Children get more vaccines than are good for them,.79,.01
+Trust public health (reversed),.78,.04
+I have put off a vaccine for my child for reasons other than illness,.61,.42
+It is hard to get an appointment that fits my schedule,.04,.81
+"Getting to the clinic is difficult (distance, transport)",.05,.81
+I am not sure when my child's next vaccine is due,.04,.82
+
+Table: Hesitant parent (hesitancy score > 50)
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Not hesitant,6153.889239,78.9%,80.1%,80.1%
+,Hesitant,1529.901736,19.6%,19.9%,100.0%
+Missing,.,115.208966,1.5%,,
+Total,,7798.999941,100.0%,,
+
+Table: Parent report: child is up to date with routine vaccines
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Yes,6302.099696,80.8%,85.3%,85.3%
+,No,1088.954198,14.0%,14.7%,100.0%
+Missing,Don't know,407.946047,5.2%,,
+Total,,7798.999941,100.0%,,
+
+Table: Household income quintile
+,,Frequency,Percent,Valid Percent,Cumulative Percent
+Valid,Q1 lowest,1521.372482,19.5%,20.9%,20.9%
+,Q2,1446.959213,18.6%,19.9%,40.9%
+,Q3,1730.919671,22.2%,23.8%,64.7%
+,Q4,1209.380584,15.5%,16.6%,81.3%
+,Q5 highest,1356.695239,17.4%,18.7%,100.0%
+Missing,Refused,533.672752,6.8%,,
+Total,,7798.999941,100.0%,,
+
+Table: Descriptive Statistics
+,N,Mean,Std Dev,Minimum,Maximum
+"Vaccine hesitancy score (0-100, higher = less confident)",7683.790975,32.68,22.65,.00000000,100.00000000
+Access barrier score (0-100),7681.451999,46.32,27.76,.00000000,100.00000000
+Valid N (listwise),7798.999941,,,,
+Missing N (listwise),232.756908,,,,
+
+Table: Case Processing Summary
+,Cases,,,,,
+,Included,,Excluded,,Total,
+,N,Percent,N,Percent,N,Percent
+conf_score * zone,7684,98.5%,115,1.5%,7799,100.0%
+access_score * zone,7681,98.5%,118,1.5%,7799,100.0%
+
+Table: conf_score * access_score * zone
+Health zone,,"Vaccine hesitancy score (0-100, higher = less confident)",Access barrier score (0-100)
+South,Mean,39.09213793,49.55265418
+,N,722,715
+,Std. Deviation,26.77143892,28.03454781
+Calgary,Mean,30.70338728,39.56082346
+,N,2619,2648
+,Std. Deviation,22.04377716,26.77640766
+Central,Mean,35.48738813,51.31371476
+,N,958,972
+,Std. Deviation,21.56914504,26.66326689
+Edmonton,Mean,31.75034288,45.69348143
+,N,2358,2317
+,Std. Deviation,22.47156414,27.34395751
+North,Mean,32.73044359,58.12442636
+,N,1027,1030
+,Std. Deviation,21.35036314,26.83948049
+Total,Mean,32.68003934,46.31724644
+,N,7684,7681
+,Std. Deviation,22.64999324,27.76057404
+
+Table: Summary
+,Cases,,,,,
+,Valid,,Missing,,Total,
+,N,Percent,N,Percent,N,Percent
+Health zone × Hesitant parent (hesitancy score > 50),7683.790975,98.5%,115.208966,1.5%,7798.999941,100.0%
+
+Table: Health zone × Hesitant parent (hesitancy score > 50)
+,,,Hesitant parent (hesitancy score > 50),,Total
+,,,Not hesitant,Hesitant,
+Health zone,South,Count,481.083139,240.916933,722.000072
+,,Row %,66.6%,33.4%,100.0%
+,Calgary,Count,2152.712498,466.787334,2619.499832
+,,Row %,82.2%,17.8%,100.0%
+,Central,Count,746.304468,211.323668,957.628136
+,,Row %,77.9%,22.1%,100.0%
+,Edmonton,Count,1942.595528,415.012721,2357.608249
+,,Row %,82.4%,17.6%,100.0%
+,North,Count,831.193606,195.861080,1027.054686
+,,Row %,80.9%,19.1%,100.0%
+Total,,Count,6153.889239,1529.901736,7683.790975
+,,Row %,80.1%,19.9%,100.0%
+
+Table: Chi-Square Tests
+,Value,df,Asymptotic Sig. (2-tailed)
+Pearson Chi-Square,100.30,4.000000,.000
+Likelihood Ratio,90.47,4.000000,.000
+Linear-by-Linear Association,23.39,1.000000,.000
+N of Valid Cases,7683.790975,,
+
+Table: Summary
+,Cases,,,,,
+,Valid,,Missing,,Total,
+,N,Percent,N,Percent,N,Percent
+Rural local area × Hesitant parent (hesitancy score > 50),7683.790975,98.5%,115.208966,1.5%,7798.999941,100.0%
+
+Table: Rural local area × Hesitant parent (hesitancy score > 50)
+,,,Hesitant parent (hesitancy score > 50),,Total
+,,,Not hesitant,Hesitant,
+Rural local area,Urban,Count,4467.182673,785.375520,5252.558193
+,,Row %,85.0%,15.0%,100.0%
+,Rural,Count,1686.706566,744.526216,2431.232782
+,,Row %,69.4%,30.6%,100.0%
+Total,,Count,6153.889239,1529.901736,7683.790975
+,,Row %,80.1%,19.9%,100.0%
+
+Table: Chi-Square Tests
+,Value,df,Asymptotic Sig. (2-tailed),Exact Sig. (2-tailed),Exact Sig. (1-tailed)
+Pearson Chi-Square,255.95,1.000000,.000,,
+Likelihood Ratio,243.49,1.000000,.000,,
+Fisher's Exact Test,,,,.000,.000
+Continuity Correction,254.97,1.000000,.000,,
+Linear-by-Linear Association,255.92,1.000000,.000,,
+N of Valid Cases,7683.790975,,,,
+
+Table: Summary
+,Cases,,,,,
+,Valid,,Missing,,Total,
+,N,Percent,N,Percent,N,Percent
+Household income in the lowest two quintiles × Hesitant parent (hesitancy score > 50),7172.311130,92.0%,626.688811,8.0%,7798.999941,100.0%
+
+Table: Household income in the lowest two quintiles × Hesitant parent (hesitancy score > 50)
+,,,Hesitant parent (hesitancy score > 50),,Total
+,,,Not hesitant,Hesitant,
+Household income in the lowest two quintiles,Q3-Q5,Count,3494.445017,746.364814,4240.809831
+,,Row %,82.4%,17.6%,100.0%
+,Q1-Q2,Count,2243.613646,687.887653,2931.501299
+,,Row %,76.5%,23.5%,100.0%
+Total,,Count,5738.058663,1434.252467,7172.311130
+,,Row %,80.0%,20.0%,100.0%
+
+Table: Chi-Square Tests
+,Value,df,Asymptotic Sig. (2-tailed),Exact Sig. (2-tailed),Exact Sig. (1-tailed)
+Pearson Chi-Square,37.28,1.000000,.000,,
+Likelihood Ratio,36.89,1.000000,.000,,
+Fisher's Exact Test,,,,.000,.000
+Continuity Correction,36.91,1.000000,.000,,
+Linear-by-Linear Association,37.27,1.000000,.000,,
+N of Valid Cases,7172.311130,,,,
+
+Table: Data List
+zone_code,p_hesitant,mean_conf,n_weighted,n_unweighted
+CAL,.1781971231,30.7033872838,2675.000,563
+CEN,.2206740383,35.4873881320,976.000,403
+EDM,.1760312474,31.7503428818,2382.000,529
+NOR,.1907017052,32.7304435878,1044.000,409
+SOU,.3336799293,39.0921379264,722.000,315
+
+Table: Data List
+province,p_hesitant,mean_conf,n_weighted,n_unweighted
+1.00,.1991076724,32.6800393377,7799.000,2219
+
+Table: Dependent Variable Encoding
+Original Value,Internal Value
+Not up to date,.00
+Up to date,1.00
+
+Table: Case Processing Summary
+Unweighted Cases,N,Percent
+Included in Analysis,2022,91.1%
+Missing Cases,197,8.9%
+Total,2219,100.0%
+
+note: Estimation terminated at iteration number 5 because parameter estimates changed by less than 1e-08
+
+Table: Model Summary
+Step,-2 Log likelihood,Cox & Snell R Square,Nagelkerke R Square
+1,1817.12,.09,.14
+
+Table: Classification Table
+,Observed,,Predicted,,
+,,,Registry: up to date at 24 months (linked),,Percentage Correct
+,,,Not up to date,Up to date,
+Step 1,Registry: up to date at 24 months (linked),Not up to date,44,355,11.0%
+,,Up to date,31,1592,98.1%
+,Overall Percentage,,,,80.9%
+
+Table: Variables in the Equation
+,,B,S.E.,Wald,df,Sig.,Exp(B),95% CI for Exp(B),
+,,,,,,,,Lower,Upper
+Step 1,Hesitancy score per 10 points,-.29,.03,121.58,1,.000,.75,.71,.79
+,Access barrier score per 10 points,-.09,.02,14.21,1,.000,.91,.87,.96
+,Household income in the lowest two quintiles,-.08,.13,.37,1,.543,.93,.72,1.19
+,Newcomer (1 = yes),-.02,.19,.01,1,.903,.98,.67,1.42
+,Rural local area,-.24,.13,3.46,1,.063,.79,.61,1.01
+,Constant,3.08,.16,356.07,1,.000,21.82,,
+
+Table: Summary
+,Cases,,,,,
+,Valid,,Missing,,Total,
+,N,Percent,N,Percent,N,Percent
+"Parent reports child up to date (1 = yes, 0 = no) × Registry: up to date at 24 months (linked)",2115,95.3%,104,4.7%,2219,100.0%
+
+"Table: Parent reports child up to date (1 = yes, 0 = no) × Registry: up to date at 24 months (linked)"
+,,,Registry: up to date at 24 months (linked),,Total
+,,,Not up to date,Up to date,
+"Parent reports child up to date (1 = yes, 0 = no)",0,Count,196,48,244
+,,Column %,49.2%,2.8%,11.5%
+,1,Count,202,1669,1871
+,,Column %,50.8%,97.2%,88.5%
+Total,,Count,398,1717,2115
+,,Column %,100.0%,100.0%,100.0%
+
+Table: Symmetric Measures
+,,Value,Asymp. Std. Error,Approx. T
+Measure of Agreement,Kappa,.55,.03,26.14
+N of Valid Cases,,2115,,
+
+Table: Group Statistics
+,Group,N,Mean,Std. Deviation,S.E. Mean
+"Vaccine hesitancy score (0-100, higher = less confident)",Not up to date,440,44.82,24.26,1.16
+,Up to date,1748,29.27,20.69,.49
+Access barrier score (0-100),Not up to date,435,55.71,28.20,1.35
+,Up to date,1755,45.53,26.98,.64
+
+Table: Independent Samples Test
+,,Levene's Test for Equality of Variances,,T-Test for Equality of Means,,,,,,
+,,F,Sig.,t,df,Sig. (2-tailed),Mean Difference,Std. Error Difference,95% Confidence Interval of the Difference,
+,,,,,,,,,Lower,Upper
+"Vaccine hesitancy score (0-100, higher = less confident)",Equal variances assumed,25.37,.000,13.59,2186.00,.000,15.54,1.14,13.30,17.79
+,Equal variances not assumed,,,12.36,609.26,.000,15.54,1.26,13.07,18.01
+Access barrier score (0-100),Equal variances assumed,2.97,.085,6.98,2188.00,.000,10.18,1.46,7.32,13.04
+,Equal variances not assumed,,,6.80,645.10,.000,10.18,1.50,7.24,13.12
+
+Table: Descriptives
+,Area deprivation quintile,N,Mean,Std. Deviation,Std. Error,95% Confidence Interval for Mean,,Minimum,Maximum
+,,,,,,Lower Bound,Upper Bound,,
+"Vaccine hesitancy score (0-100, higher = less confident)",Q1 least deprived,164,26.60,20.48,1.60,23.44,29.76,.00,90.00
+,Q2,450,29.29,21.93,1.03,27.26,31.32,.00,95.83
+,Q3,600,33.50,22.54,.92,31.70,35.31,.00,100.00
+,Q4,506,31.88,21.90,.97,29.96,33.79,.00,91.67
+,Q5 most deprived,468,36.57,22.72,1.05,34.51,38.64,.00,100.00
+,Total,2188,32.40,22.33,.48,31.46,33.34,.00,100.00
+
+Table: Test of Homogeneity of Variances
+,Levene Statistic,df1,df2,Sig.
+"Vaccine hesitancy score (0-100, higher = less confident)",.56,4,2183,.689
+
+Table: ANOVA
+,,Sum of Squares,df,Mean Square,F,Sig.
+"Vaccine hesitancy score (0-100, higher = less confident)",Between Groups,18895.81,4,4723.95,9.62,.000
+,Within Groups,1072050,2183,491.09,,
+,Total,1090945,2187,,,

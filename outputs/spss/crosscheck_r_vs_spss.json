@@ -1,0 +1,110 @@
+{
+  "derived_variables": {
+    "records_spss": 2219,
+    "records_r": 2219,
+    "matched": 2219,
+    "mismatches": {
+      "conf_score": 0,
+      "access_score": 0,
+      "hesitant": 0,
+      "income_low": 0,
+      "newcomer_y": 0,
+      "report_yes": 0
+    },
+    "disagreements": 0
+  },
+  "weighted_prevalence": {
+    "by_zone": [
+      {
+        "zone_code": "CAL",
+        "p_hesitant": 0.178197,
+        "p_r": 0.178197
+      },
+      {
+        "zone_code": "CEN",
+        "p_hesitant": 0.220674,
+        "p_r": 0.220674
+      },
+      {
+        "zone_code": "EDM",
+        "p_hesitant": 0.176031,
+        "p_r": 0.176031
+      },
+      {
+        "zone_code": "NOR",
+        "p_hesitant": 0.190702,
+        "p_r": 0.190702
+      },
+      {
+        "zone_code": "SOU",
+        "p_hesitant": 0.33368,
+        "p_r": 0.33368
+      }
+    ],
+    "province_spss": 0.199108,
+    "province_r": 0.199108,
+    "max_abs_diff": 4.619013e-09,
+    "disagreements": 0
+  },
+  "pspp_tables": {
+    "alpha": [
+      {
+        "scale": "confidence",
+        "spss": 0.89,
+        "r": 0.886441
+      },
+      {
+        "scale": "access",
+        "spss": 0.85,
+        "r": 0.850923
+      }
+    ],
+    "logistic": [
+      {
+        "term": "conf10",
+        "spss": -0.29,
+        "r": -0.292024,
+        "_row": "conf10"
+      },
+      {
+        "term": "access10",
+        "spss": -0.09,
+        "r": -0.090678,
+        "_row": "access10"
+      },
+      {
+        "term": "income_low",
+        "spss": -0.08,
+        "r": -0.076637,
+        "_row": "income_low"
+      },
+      {
+        "term": "newcomer_y",
+        "spss": -0.02,
+        "r": -0.023106,
+        "_row": "newcomer_y"
+      },
+      {
+        "term": "rural",
+        "spss": -0.24,
+        "r": -0.240347,
+        "_row": "rural"
+      },
+      {
+        "term": "Constant",
+        "spss": 3.08,
+        "r": 3.082628,
+        "_row": "Constant"
+      }
+    ],
+    "kappa": [0.55, 0.545594],
+    "disagreements": 0
+  },
+  "sav_dictionary": {
+    "variable_label": true,
+    "missing_range": true,
+    "value_labels": true,
+    "disagreements": 0
+  },
+  "total_disagreements": 0
+}

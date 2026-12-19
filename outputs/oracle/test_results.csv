@@ -1,0 +1,14 @@
+test_name,expected,actual,status
+cohort_fully_assessed,47332,47332,PASS
+dml_error_log_empty,0,0,PASS
+dose_event_interval_partitions,1,1,PASS
+dose_numbers_within_series,0,0,PASS
+dq_all_rules_evaluated,13,13,PASS
+every_staged_dose_accepted_or_rejected,492751,492751,PASS
+grouping_sets_additive,32406,32406,PASS
+grouping_sets_province_total,46320,46320,PASS
+invalid_doses_are_not_numbered,0,0,PASS
+public_view_suppresses_small_cells,0,0,PASS
+utd_flag_consistent,0,0,PASS
+validity_plsql_equals_recursive_sql,0,0,PASS
+validity_rows_cover_all_antigens,524955,524955,PASS

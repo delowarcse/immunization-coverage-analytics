@@ -1,0 +1,131 @@
+{
+  "child_coverage": {
+    "children_oracle": 47332,
+    "children_r": 47332,
+    "missing_either": 0,
+    "column_mismatches": {
+      "area_code": 0,
+      "zone_code": 0,
+      "exclusion_reason": 0,
+      "n_dtap": 0,
+      "n_pcv": 0,
+      "n_mmr": 0,
+      "n_var": 0,
+      "n_menc": 0,
+      "utd_24m": 0
+    },
+    "disagreements": 0
+  },
+  "dose_rejections": {
+    "by_reason": [
+      {
+        "reason": "BEFORE_DOB",
+        "oracle": 387,
+        "r": 387
+      },
+      {
+        "reason": "DUPLICATE",
+        "oracle": 8805,
+        "r": 8805
+      },
+      {
+        "reason": "FUTURE_DATE",
+        "oracle": 194,
+        "r": 194
+      },
+      {
+        "reason": "MISSING_DATE",
+        "oracle": 242,
+        "r": 242
+      },
+      {
+        "reason": "ORPHAN",
+        "oracle": 484,
+        "r": 484
+      },
+      {
+        "reason": "UNKNOWN_PRODUCT",
+        "oracle": 726,
+        "r": 726
+      }
+    ],
+    "disagreements": 0
+  },
+  "dose_validity": {
+    "by_antigen": [
+      {
+        "antigen": "DTAP",
+        "valid_ora": 170372,
+        "invalid_ora": 5349,
+        "numbered_ora": 170160,
+        "valid_r": 170372,
+        "invalid_r": 5349,
+        "numbered_r": 170160
+      },
+      {
+        "antigen": "MENC",
+        "valid_ora": 43369,
+        "invalid_ora": 264,
+        "numbered_ora": 43369,
+        "valid_r": 43369,
+        "invalid_r": 264,
+        "numbered_r": 43369
+      },
+      {
+        "antigen": "MMR",
+        "valid_ora": 85745,
+        "invalid_ora": 927,
+        "numbered_ora": 85744,
+        "valid_r": 85745,
+        "invalid_r": 927,
+        "numbered_r": 85744
+      },
+      {
+        "antigen": "PCV",
+        "valid_ora": 129426,
+        "invalid_ora": 2837,
+        "numbered_ora": 129426,
+        "valid_r": 129426,
+        "invalid_r": 2837,
+        "numbered_r": 129426
+      },
+      {
+        "antigen": "VAR",
+        "valid_ora": 85067,
+        "invalid_ora": 1599,
+        "numbered_ora": 85067,
+        "valid_r": 85067,
+        "invalid_r": 1599,
+        "numbered_r": 85067
+      }
+    ],
+    "disagreements": 0
+  },
+  "mart_totals": {
+    "oracle_children": 46320,
+    "r_children": 46320,
+    "oracle_utd": 32406,
+    "r_utd": 32406,
+    "disagreements": 0
+  },
+  "row_level_security": {
+    "south": [
+      {
+        "username": "IMM_ANALYST_SOU",
+        "zones_visible": 1,
+        "children_visible": 4308,
+        "raw_staging_access": 0
+      }
+    ],
+    "provincial": [
+      {
+        "username": "IMM_ANALYST_PROV",
+        "zones_visible": 5,
+        "children_visible": 47332,
+        "raw_staging_access": 0
+      }
+    ],
+    "disagreements": 0
+  },
+  "total_disagreements": 0
+}

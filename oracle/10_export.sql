@@ -62,7 +62,7 @@ SELECT EXTRACT(YEAR FROM c.dob) || ',' || f.first_late_dose || ',' || COUNT(*) |
 SPOOL OFF
 
 SPOOL &out/dose_event_partitions.csv
-PROMPT partition_name,high_value_year,num_rows
+PROMPT partition_name,partition_position,num_rows
 SELECT partition_name || ',' || TO_CHAR(partition_position) || ',' || num_rows
   FROM user_tab_partitions WHERE table_name = 'DOSE_EVENT' ORDER BY partition_position;
 SPOOL OFF

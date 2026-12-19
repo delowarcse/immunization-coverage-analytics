@@ -50,6 +50,24 @@ its in-database tests, exports the results, and **fails if Oracle and R disagree
 The SPSS syntax runs in GNU PSPP, and CI **fails if any respondent's derived score, any weighted
 estimate, or the reliability, regression or kappa results differ from R.**
 
+### Verified in CI (latest run, outputs committed in [`outputs/`](outputs))
+
+| Check | Result |
+|---|---|
+| Oracle vs R, child-level coverage ([json](outputs/oracle/crosscheck_r_vs_oracle.json)) | **47,332 / 47,332 children identical** on area, zone, exclusion, five dose counts and UTD status |
+| Oracle vs R, DQ rejections and dose validity | 0 differences across 10,838 rejected records and 524,955 dose-antigen rows |
+| PL/SQL vs recursive SQL inside Oracle | 0 differences (`MINUS` both ways); 13 of 13 in-database tests pass ([results](outputs/oracle/test_results.csv)) |
+| Row-level security (VPD) | South analyst sees 1 zone (4,308 children); provincial analyst 5 zones (47,332); neither can see staging |
+| Oracle pipeline runtime | ~30 s for load, 13 DQ rules, validity, coverage and marts ([run log](outputs/oracle/run_log.csv)) |
+| SPSS (PSPP) vs R, derived variables ([json](outputs/spss/crosscheck_r_vs_spss.json)) | **2,219 / 2,219 respondents identical** on both scores, the hesitant flag and recodes |
+| SPSS vs R, weighted prevalence | identical to within 5e-9 for all five zones and the province |
+| SPSS vs R, alpha, logistic coefficients, kappa | all agree to PSPP's two displayed decimals |
+| `.sav` dictionary read back in R with `haven` | variable labels, value labels and the 7-9 user-missing range preserved |
+
+The PSPP output is in [`outputs/spss/pspp_output.html`](outputs/spss/pspp_output.html), and the
+rendered report is [`outputs/report/coverage_report.html`](outputs/report/coverage_report.html).
+Download either one and open it in a browser.
+
 ## Skills shown
 
 ### Oracle SQL & PL/SQL ([`oracle/`](oracle), [design notes](docs/oracle_design.md))
