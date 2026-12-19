@@ -9,6 +9,9 @@
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 SET ECHO OFF FEEDBACK ON
 
+-- zone grants reference REF_ZONE, so make sure reference data is present
+EXEC imm_load.load_reference
+
 INSERT INTO user_zone_access (username, zone_code) VALUES ('IMM_ANALYST_SOU', 'SOU');
 COMMIT;
 
