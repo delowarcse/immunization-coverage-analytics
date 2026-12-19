@@ -23,7 +23,7 @@ oracle-up:         ## start Oracle Database Free with the repository mounted
 	mkdir -p data/oracle_log outputs/oracle && chmod 777 data/oracle_log outputs/oracle
 	docker run -d --name ora -p 1521:1521 -e ORACLE_PASSWORD=$(ORACLE_PASSWORD) \
 	  -v "$(CURDIR)":/workspace $(ORACLE_IMAGE)
-	until [ "$$(docker inspect --format '{{.State.Health.Status}}' ora)" = healthy ]; do sleep 5; done
+	until docker logs ora 2>&1 | grep -q "DATABASE IS READY TO USE"; do sleep 5; done
 
 oracle:            ## build the Oracle registry and export extracts (after generate)
 	chmod -R a+rX data

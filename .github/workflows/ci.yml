@@ -62,13 +62,13 @@ jobs:
 
       - name: Wait for Oracle
         run: |
-          for i in $(seq 1 60); do
-            status=$(docker inspect --format '{{.State.Health.Status}}' ora)
-            echo "oracle: $status"
-            [ "$status" = "healthy" ] && exit 0
+          for i in $(seq 1 90); do
+            if docker logs ora 2>&1 | grep -q "DATABASE IS READY TO USE"; then
+              echo "Oracle ready after ~$((i * 5)) s"; exit 0
+            fi
             sleep 5
           done
-          docker logs ora | tail -50
+          docker logs ora 2>&1 | tail -50
           exit 1
 
       - name: Oracle build (DDL, PL/SQL, load, DQ, coverage, marts, VPD, tests, export)
