@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: R pipeline, Oracle build, SPSS syntax, cross-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ORACLE_PASSWORD: CiSys_2026_pw
+      APP_PASSWORD: CiApp_2026_pw
+      R_KEEP_PKG_SOURCE: "no"
+    steps:
+      - uses: actions/checkout@v4
+
+      # Oracle boots while R installs. The repository is mounted so that
+      # external tables can read data/ and SQL*Plus can spool to outputs/.
+      - name: Start Oracle Database Free
+        run: |
+          mkdir -p data/oracle_log outputs/oracle
+          chmod 777 data/oracle_log outputs/oracle
+          docker run -d --name ora -p 1521:1521 \
+            -e ORACLE_PASSWORD="$ORACLE_PASSWORD" \
+            -v "$GITHUB_WORKSPACE":/workspace \
+            gvenzl/oracle-free:23-slim-faststart
+
+      - name: Install PSPP (runs the SPSS syntax)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pspp
+          pspp --version | head -1
+
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::testthat, any::rmarkdown, any::knitr, any::pkgload
+
+      - name: Generate synthetic registry and survey
+        run: Rscript analysis/run_all.R generate
+
+      - name: R unit tests
+        run: Rscript -e 'testthat::test_local(".", reporter = "summary", stop_on_failure = TRUE)'
+
+      - name: R analytics (coverage, program evaluation, survey, small areas, figures)
+        run: Rscript analysis/run_all.R analyze
+
+      - name: Wait for Oracle
+        run: |
+          for i in $(seq 1 60); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' ora)
+            echo "oracle: $status"
+            [ "$status" = "healthy" ] && exit 0
+            sleep 5
+          done
+          docker logs ora | tail -50
+          exit 1
+
+      - name: Oracle build (DDL, PL/SQL, load, DQ, coverage, marts, VPD, tests, export)
+        run: |
+          chmod -R a+rX data
+          docker exec -e ORACLE_PASSWORD -e APP_PASSWORD -e REPO_DIR=/workspace ora \
+            bash /workspace/oracle/build.sh
+
+      - name: Cross-check Oracle vs R
+        run: Rscript analysis/run_all.R check-oracle
+
+      - name: SPSS syntax in PSPP
+        run: |
+          set -o pipefail
+          mkdir -p outputs/spss
+          pspp -o outputs/spss/pspp_output.csv -o outputs/spss/pspp_output.html spss/00_run_all.sps \
+            | tee outputs/spss/pspp_console.txt
+          if grep -qiE '(^|[^a-z])error:' outputs/spss/pspp_console.txt outputs/spss/pspp_output.csv; then
+            echo "PSPP reported errors"; exit 1
+          fi
+
+      - name: Cross-check SPSS vs R
+        run: Rscript analysis/run_all.R check-spss
+
+      - name: Integration tests (with Oracle and SPSS outputs present)
+        run: Rscript -e 'testthat::test_local(".", filter = "pipeline", reporter = "summary", stop_on_failure = TRUE)'
+
+      - name: Render report
+        run: Rscript analysis/run_all.R report
+
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs
+          path: |
+            outputs/
+            data/oracle_log/
+          retention-days: 30

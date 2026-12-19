@@ -1,0 +1,29 @@
+Package: immcov
+Type: Package
+Title: Childhood Immunization Coverage and Vaccine Confidence Analytics
+Version: 1.0.0
+Authors@R: person("Delowar", "Hossain", role = c("aut", "cre"))
+Description: Synthetic immunization registry and parent survey, an independent
+    implementation of dose-validity and up-to-date coverage rules (used to verify
+    the Oracle PL/SQL build), complex-survey estimation with raking and bootstrap
+    replicate weights, psychometrics, Fay-Herriot small-area estimation, a
+    controlled interrupted time series for program evaluation, and helpers that
+    check SPSS (PSPP) outputs against R.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.2)
+Imports:
+    survey,
+    haven,
+    ggplot2,
+    jsonlite,
+    scales,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    rmarkdown,
+    knitr,
+    pkgload,
+    DBI
+Config/testthat/edition: 3

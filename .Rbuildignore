@@ -1,0 +1,10 @@
+^data$
+^outputs$
+^oracle$
+^spss$
+^docs$
+^reports$
+^analysis$
+^Makefile$
+^\.github$
+^README\.md$

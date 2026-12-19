@@ -1,0 +1,15 @@
+# regenerated deterministically by `Rscript analysis/run_all.R generate`
+data/landing/
+data/survey/_population_truth.csv
+data/survey/survey_sample.csv
+data/oracle_log/
+
+# build byproducts
+outputs/spss/*.sav
+outputs/spss/pspp_console.txt
+outputs/spss/survey_design.csaplan
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+.DS_Store

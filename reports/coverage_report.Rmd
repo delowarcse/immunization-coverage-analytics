@@ -1,0 +1,129 @@
+---
+title: "Childhood Immunization Coverage and Vaccine Confidence"
+subtitle: "Synthetic Alberta-style registry and parent survey, as of 30 November 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    self_contained: true
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+suppressPackageStartupMessages(pkgload::load_all(".", quiet = TRUE, export_all = TRUE))
+res <- jsonlite::fromJSON(path_in("outputs", "results.json"))
+rt <- function(name) utils::read.csv(path_in("outputs", "tables", paste0(name, ".csv")), stringsAsFactors = FALSE)
+pct <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), 100 * x)
+fig <- function(name) knitr::include_graphics(path_in("outputs", "figures", paste0(name, ".png")))
+oracle_ok <- file.exists(path_in("outputs", "oracle", "crosscheck_r_vs_oracle.json"))
+spss_ok <- file.exists(path_in("outputs", "spss", "crosscheck_r_vs_spss.json"))
+```
+
+> **All data are simulated.** Zone names follow Alberta's five health zones; local areas,
+> children, parents and all values are fictional. Known effects were planted in the simulation
+> so each method can be checked against the true answer.
+
+## Summary
+
+- **`r pct(res$coverage$utd_24m)`** of `r format(res$registry$assessed, big.mark = ",")` children were up to date
+  with all five antigen series at 24 months. Cohorts whose routine visits fell in the pandemic
+  disruption window dropped to `r pct(res$coverage$pandemic_low_2020)` (born 2020), and recovered to
+  `r pct(res$coverage$recovered_2022)` (born 2022).
+- Two South zone areas (`r paste(res$coverage$lowest_areas[1:2], collapse = " and ")`) sit far below every
+  other area (`r pct(res$coverage$lowest_area_coverage[1], 0)` and `r pct(res$coverage$lowest_area_coverage[2], 0)`),
+  and the survey finds the highest parental hesitancy there.
+- The reminder-recall program raised coverage at 24 months by
+  **`r sprintf("%+.1f", res$program$att_pp)` percentage points** (95% CI `r sprintf("%.1f", res$program$lcl_pp)` to
+  `r sprintf("%.1f", res$program$ucl_pp)`). The simulated true effect was `r sprintf("%+.1f", res$program$truth_pp)`.
+- `r pct(res$survey$hesitancy$raked)` of parents are vaccine-hesitant (raked estimate; population truth
+  `r pct(res$survey$hesitancy$truth)`). Each 10-point rise in the hesitancy score cuts the odds of
+  a child being up to date by about `r sprintf("%.0f%%", 100 * (1 - res$model$or[res$model$term == "conf10"]))`.
+- Parents over-report: `r pct(res$survey$report_prev, 0)` say their child is up to date against
+  `r pct(res$survey$registry_prev, 0)` in the registry (kappa `r sprintf("%.2f", res$survey$kappa)`). Self-report is not a
+  substitute for the registry.
+
+## 1. Registry data quality
+
+```{r dq}
+dq <- rt("dq_rejections")
+names(dq) <- c("Rule (first failed)", "Records rejected", "Planted in simulation")
+knitr::kable(dq, format.args = list(big.mark = ","))
+```
+
+`r format(res$registry$dose_records, big.mark = ",")` dose records were received; `r format(res$registry$rejected, big.mark = ",")`
+were rejected under six rules applied in priority order, so each rejected record has exactly one reason.
+Of the accepted dose-antigen rows, `r format(res$registry$invalid_doses, big.mark = ",")` were **invalid** against the schedule (given
+too young or too soon after the previous valid dose). They stay in the record but do not count toward coverage.
+
+## 2. Coverage at 24 months
+
+```{r}
+fig("coverage_trend")
+```
+
+```{r}
+fig("area_funnel")
+```
+
+Many areas fall outside binomial funnel limits, so the variation between areas is more than chance.
+The two South areas are outliers even after accounting for this.
+
+## 3. Did reminder-recall work?
+
+```{r}
+fig("program_effect")
+```
+
+Design: children living in three Edmonton areas at 24 months, born from January 2023, compared with
+children in other areas (excluding the hesitancy pocket). Logistic model with area and birth-quarter
+fixed effects. The effect is reported as a risk difference by marginal standardization. Before the
+program the gap is flat, which supports the parallel-trends assumption.
+
+## 4. Parent survey: hesitancy and its consequences
+
+Design: stratified by zone, neighbourhood PSUs, `r res$survey$respondents` respondents of
+`r res$survey$invited` sampled (`r pct(res$survey$response_rate, 0)` response). Weights are raked to registry
+totals for zone by vaccination status, and to child sex. Variance comes from 500 rescaled bootstrap replicates.
+
+```{r}
+fig("hesitancy_weighting")
+```
+
+```{r hes}
+h <- rt("hesitancy_by_zone")
+h <- data.frame(Zone = h$zone_code, Truth = pct(h$truth), Unweighted = pct(h$unweighted),
+                `Raked (95% CI)` = sprintf("%s (%s-%s)", pct(h$raked), pct(h$lcl), pct(h$ucl)),
+                `CV %` = sprintf("%.1f", h$cv_pct), Release = h$flag, check.names = FALSE)
+knitr::kable(h)
+```
+
+Release flags: A = CV up to 16.6%, E = use with caution, F = too unreliable to publish.
+
+```{r}
+fig("utd_model")
+```
+
+Scale reliability: Cronbach's alpha `r sprintf("%.2f", res$survey$alpha_confidence)` (confidence, 6 items) and
+`r sprintf("%.2f", res$survey$alpha_access)` (access, 3 items). A two-factor EFA separates the two constructs.
+
+## 5. Small-area estimates
+
+```{r}
+fig("small_area")
+```
+
+A Fay-Herriot model borrows strength from registry covariates (zero-dose rate, coverage). This cut
+the error against the true area values from `r sprintf("%.1f", 100 * res$small_area$rmse_direct)` to
+`r sprintf("%.1f", 100 * res$small_area$rmse_eblup)` percentage points.
+
+## 6. How the results were verified
+
+- **Oracle and R** each implement the dose-validity, data-quality and coverage rules on their own.
+  CI builds the Oracle schema, runs PL/SQL and a recursive-SQL version of the validity rule, and compares
+  the child-level extract with R. `r if (oracle_ok) "Result for this build: see outputs/oracle/crosscheck_r_vs_oracle.json." else "(Oracle cross-check not run in this build.)"`
+- **SPSS syntax** runs in PSPP in CI. The derived scores are compared with R record by record, and the
+  weighted prevalences, Cronbach's alpha, logistic coefficients and kappa are compared too.
+  `r if (spss_ok) "Result for this build: see outputs/spss/crosscheck_r_vs_spss.json." else "(SPSS cross-check not run in this build.)"`
+- **Ground truth**: every planted effect (defect counts, program effect, hesitancy pocket, population
+  hesitancy) is recovered within its confidence interval, and R unit tests check this.

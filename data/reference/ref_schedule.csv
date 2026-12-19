@@ -1,0 +1,13 @@
+"antigen","dose_number","min_age_days","min_interval_days","recommended_age_months"
+"DTAP",1,42,0,2
+"DTAP",2,70,28,4
+"DTAP",3,98,28,6
+"DTAP",4,365,183,18
+"PCV",1,42,0,2
+"PCV",2,70,28,4
+"PCV",3,365,56,12
+"MMR",1,365,0,12
+"MMR",2,393,28,18
+"VAR",1,365,0,12
+"VAR",2,449,84,18
+"MENC",1,365,0,12

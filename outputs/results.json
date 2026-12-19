@@ -1,0 +1,122 @@
+{
+  "as_of": "2026-11-30",
+  "registry": {
+    "children": 47332,
+    "dose_records": 492751,
+    "rejected": 10838,
+    "accepted": 481913,
+    "invalid_doses": 10976,
+    "validity_rows": 524955,
+    "assessed": 46320,
+    "excluded": 1012
+  },
+  "coverage": {
+    "utd_24m": 0.699611,
+    "by_birth_year": {
+      "2019": 0.6706,
+      "2020": 0.654,
+      "2021": 0.6988,
+      "2022": 0.7148,
+      "2023": 0.7376,
+      "2024": 0.726
+    },
+    "pandemic_low_2020": 0.654049,
+    "recovered_2022": 0.714802,
+    "lowest_areas": ["SOU-03", "SOU-04", "NOR-03"],
+    "lowest_area_coverage": [0.398148, 0.467128, 0.593478]
+  },
+  "program": {
+    "att_pp": 3.803839,
+    "lcl_pp": 1.270357,
+    "ucl_pp": 6.290671,
+    "truth_pp": 3.772071,
+    "n_treated_post": 2554
+  },
+  "survey": {
+    "invited": 3562,
+    "respondents": 2219,
+    "response_rate": 0.622965,
+    "hesitancy": [
+      {
+        "zone_code": "Alberta",
+        "truth": 0.205688,
+        "unweighted": 0.195612,
+        "base_weight": 0.179168,
+        "raked": 0.199108,
+        "lcl": 0.176997,
+        "ucl": 0.223231,
+        "cv_pct": 5.922772,
+        "flag": "A"
+      }
+    ],
+    "alpha_confidence": 0.886441,
+    "alpha_access": 0.850923,
+    "kappa": 0.545594,
+    "sensitivity": 0.972044,
+    "specificity": 0.492462,
+    "report_prev": 0.852666,
+    "registry_prev": 0.726503
+  },
+  "small_area": {
+    "rmse_direct": 0.051783,
+    "rmse_eblup": 0.039054,
+    "s2u": 0.001702,
+    "deff_within": 1.155594
+  },
+  "model": [
+    {
+      "term": "(Intercept)",
+      "b": 2.700381,
+      "se": 0.158327,
+      "or": 14.885403,
+      "or_lcl": 10.905896,
+      "or_ucl": 20.317014,
+      "p": 1.260995e-51
+    },
+    {
+      "term": "conf10",
+      "b": -0.306912,
+      "se": 0.02657,
+      "or": 0.735715,
+      "or_lcl": 0.698293,
+      "or_ucl": 0.775143,
+      "p": 1.74101e-27
+    },
+    {
+      "term": "access10",
+      "b": -0.092089,
+      "se": 0.026066,
+      "or": 0.912024,
+      "or_lcl": 0.866491,
+      "or_ucl": 0.95995,
+      "p": 0.00045
+    },
+    {
+      "term": "income_low",
+      "b": -0.037399,
+      "se": 0.136856,
+      "or": 0.963292,
+      "or_lcl": 0.736173,
+      "or_ucl": 1.26048,
+      "p": 0.784759
+    },
+    {
+      "term": "newcomer_y",
+      "b": 0.008853,
+      "se": 0.183212,
+      "or": 1.008892,
+      "or_lcl": 0.703901,
+      "or_ucl": 1.446032,
+      "p": 0.96148
+    },
+    {
+      "term": "rural",
+      "b": -0.355363,
+      "se": 0.119826,
+      "or": 0.700919,
+      "or_lcl": 0.553887,
+      "or_ucl": 0.88698,
+      "p": 0.003166
+    }
+  ]
+}
