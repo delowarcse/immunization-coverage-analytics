@@ -29,9 +29,8 @@ CREATE USER immreg IDENTIFIED BY "&app_pw"
 GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE PROCEDURE, CREATE SEQUENCE,
       CREATE MATERIALIZED VIEW, CREATE TYPE, CREATE SYNONYM, CREATE JOB, CREATE TRIGGER
    TO immreg;
-GRANT EXECUTE ON sys.dbms_rls TO immreg;          -- virtual private database
-GRANT SELECT ON sys.v_$mystat TO immreg;          -- run-log statistics
-GRANT SELECT ON sys.v_$statname TO immreg;
+-- virtual private database (row-level security)
+GRANT EXECUTE ON sys.dbms_rls TO immreg;
 
 PROMPT == directory objects for external tables and loader logs
 CREATE OR REPLACE DIRECTORY imm_landing   AS '&repo_dir/data/landing';
