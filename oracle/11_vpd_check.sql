@@ -7,8 +7,10 @@ SET ECHO OFF FEEDBACK OFF VERIFY OFF HEADING OFF PAGESIZE 0 LINESIZE 400 TRIMSPO
 
 SPOOL &1/&2
 PROMPT username,zones_visible,children_visible,raw_staging_access
-SELECT USER || ',' || COUNT(DISTINCT zone_code) || ',' || COUNT(*) || ',' ||
-       (SELECT COUNT(*) FROM all_tables WHERE owner = 'IMMREG' AND table_name = 'DOSE_STAGE')
-  FROM immreg.child_coverage;
+SELECT USER || ',' || v.zones || ',' || v.children || ',' || s.staging_visible
+  FROM (SELECT COUNT(DISTINCT zone_code) AS zones, COUNT(*) AS children
+          FROM immreg.child_coverage) v
+ CROSS JOIN (SELECT COUNT(*) AS staging_visible
+               FROM all_tables WHERE owner = 'IMMREG' AND table_name = 'DOSE_STAGE') s;
 SPOOL OFF
 EXIT
