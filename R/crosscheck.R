@@ -152,7 +152,7 @@ compare_spss <- function(dir = path_in("outputs", "spss"), s = NULL, d = NULL) {
     by_zone = z[, c("zone_code", "p_hesitant", "p_r")], province_spss = pv$p_hesitant,
     province_r = p_r_all, max_abs_diff = max(diffs), disagreements = sum(diffs > 1e-8))
 
-  # 3. tables parsed from the PSPP output (displayed to 3 decimals)
+  # 3. tables parsed from the PSPP output (displayed to 2 decimals)
   out <- file.path(dir, "pspp_output.csv")
   if (file.exists(out)) {
     lines <- readLines(out, warn = FALSE)
@@ -163,17 +163,27 @@ compare_spss <- function(dir = path_in("outputs", "spss"), s = NULL, d = NULL) {
     lr <- pspp_tables(lines, "Variables in the Equation")
     rows <- if (length(lr)) lr[[length(lr)]] else list()
     um <- utd_model_unweighted(s)
-    b_spss <- vapply(c("conf10", "access10", "income_low", "newcomer_y", "rural", "Constant"),
-                     function(v) {
-                       for (r in rows) { x <- num_after(r, v); if (!is.na(x)) return(x) }
-                       NA_real_
-                     }, numeric(1))
+    # PSPP prints variable labels (set in 02_derive_and_scale.sps), not names
+    spss_labels <- c(conf10 = "Hesitancy score per 10 points",
+                     access10 = "Access barrier score per 10 points",
+                     income_low = "Household income in the lowest two quintiles",
+                     newcomer_y = "Newcomer (1 = yes)", rural = "Rural local area",
+                     Constant = "Constant")
+    b_spss <- vapply(names(spss_labels), function(v) {
+      for (r in rows) {
+        for (key in c(v, spss_labels[[v]])) {
+          x <- num_after(r, key)
+          if (!is.na(x)) return(x)
+        }
+      }
+      NA_real_
+    }, numeric(1))
     b_r <- um$b[match(c("conf10", "access10", "income_low", "newcomer_y", "rural", "(Intercept)"), um$term)]
     sm <- pspp_tables(lines, "Symmetric Measures")
     kappa_spss <- NA_real_
     for (t in sm) for (r in t) { x <- num_after(r, "Kappa"); if (!is.na(x)) kappa_spss <- x }
     kappa_r <- report_agreement(s, d)$kappa
-    tol <- 0.0015   # PSPP displays three decimals
+    tol <- 0.0051   # PSPP displays two decimals: allow half a unit in the last place
     checks$pspp_tables <- list(
       alpha = data.frame(scale = c("confidence", "access"), spss = alpha_spss[seq_along(alpha_r)], r = alpha_r),
       logistic = data.frame(term = names(b_spss), spss = b_spss, r = b_r),

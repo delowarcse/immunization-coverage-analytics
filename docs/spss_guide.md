@@ -19,9 +19,9 @@ File 05 uses the Complex Samples module of IBM SPSS Statistics and is not run in
 |---|---|---|---|
 | Hesitancy and access scores, hesitant flag, recodes (every respondent) | `survey_derived.csv` from `SAVE TRANSLATE` | `derive_survey()` | 1e-6 (exact for flags) |
 | Weighted prevalence of hesitancy by zone and overall | `AGGREGATE` with `WEIGHT` | `svymean` on the raked design | 1e-8 |
-| Cronbach's alpha (both scales) | Reliability Statistics table | `cronbach()` | 0.0015 (PSPP shows 3 decimals) |
-| Logistic regression coefficients | Variables in the Equation table | `glm(..., binomial)` | 0.0015 |
-| Kappa, parent report vs registry | Symmetric Measures table | `report_agreement()` | 0.0015 |
+| Cronbach's alpha (both scales) | Reliability Statistics table | `cronbach()` | 0.005 (PSPP displays 2 decimals) |
+| Logistic regression coefficients | Variables in the Equation table | `glm(..., binomial)` | 0.005 |
+| Kappa, parent report vs registry | Symmetric Measures table | `report_agreement()` | 0.005 |
 | `.sav` dictionary (labels, missing-value range) | `survey.sav` | `haven::read_sav(user_na = TRUE)` | exact |
 
 ## Weighting: a note for SPSS users
